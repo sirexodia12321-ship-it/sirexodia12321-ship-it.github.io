@@ -1,1 +1,8 @@
-[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"il.medaber.app","sha256_cert_fingerprints":["REPLACE_WITH_SHA256_FROM_PLAY_CONSOLE_APP_SIGNING"]}}]
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "il.hakolsheli.app",
+    "sha256_cert_fingerprints": ["95:33:78:67:2A:79:CC:E3:24:2A:7A:8A:54:08:6F:85:CA:84:FA:ED:40:86:C1:2C:8B:0C:29:75:D9:2C:1C:D7"]
+  }
+}]
