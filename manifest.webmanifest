@@ -1,0 +1,77 @@
+{
+ "name": "מדבר בשבילי",
+ "short_name": "מדבר בשבילי",
+ "description": "לוחצים על תמונה — והטלפון מדבר. אפליקציית תקשורת תומכת וחליפית (תת\"ח) בעברית.",
+ "lang": "he",
+ "dir": "rtl",
+ "start_url": "./?source=pwa",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#FAF7F2",
+ "theme_color": "#2D7A5F",
+ "categories": [
+  "education",
+  "medical",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "כרטיס חירום",
+   "short_name": "חירום",
+   "url": "./?go=sos",
+   "icons": [
+    {
+     "src": "icons/sc-sos.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "כואב לי",
+   "short_name": "כואב לי",
+   "url": "./?go=pain",
+   "icons": [
+    {
+     "src": "icons/sc-pain.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "אני צריך הפסקה",
+   "short_name": "הפסקה",
+   "url": "./?go=calm",
+   "icons": [
+    {
+     "src": "icons/sc-calm.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}
