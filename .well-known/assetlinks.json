@@ -3,6 +3,9 @@
   "target": {
     "namespace": "android_app",
     "package_name": "il.hakolsheli.app",
-    "sha256_cert_fingerprints": ["95:33:78:67:2A:79:CC:E3:24:2A:7A:8A:54:08:6F:85:CA:84:FA:ED:40:86:C1:2C:8B:0C:29:75:D9:2C:1C:D7"]
+    "sha256_cert_fingerprints": [
+      "BC:64:C4:14:21:09:AE:D3:F6:48:3F:C2:EF:85:C4:97:0E:DF:57:B4:9F:A5:65:9A:17:DB:60:03:87:DE:BB:02",
+      "95:33:78:67:2A:79:CC:E3:24:2A:7A:8A:54:08:6F:85:CA:84:FA:ED:40:86:C1:2C:8B:0C:29:75:D9:2C:1C:D7"
+    ]
   }
 }]
