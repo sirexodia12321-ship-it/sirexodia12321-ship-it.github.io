@@ -1,5 +1,5 @@
 // מדבר בשבילי - offline service worker
-const V = 'medaber-v1.6.1';
+const V = 'medaber-v1.6.2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './terms.html', './privacy.html', './accessibility.html', './delete-account.html', './fb/firebase-app-compat.js', './fb/firebase-auth-compat.js', './fb/firebase-firestore-compat.js', './fb/config.js'];
 // big files (pictures and the Hebrew voice): kept apart, so a new version of the app does not download them again
 const M = 'kol-media-1';
@@ -15,7 +15,12 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(M).then(c => c.match(r).then(m => m || fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; }))));
   } else if (u.origin === location.origin) {
     // app pages: network first (fresh updates), fall back to cache when offline
-    e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); return res; }).catch(() => caches.match(r, { ignoreSearch: true }).then(m => m || caches.match('./index.html'))));
+    // always ask the site if there is something newer; on a slow line open the saved copy after 5 seconds
+    const saved = () => caches.match(r, { ignoreSearch: true }).then(m => m || (r.mode === 'navigate' ? caches.match('./index.html') : undefined));
+    const net = fetch(r.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => { if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r.mode === 'navigate' && !/\.html$/.test(u.pathname) ? './index.html' : r, cp)); } return res; });
+    const slow = new Promise(ok => setTimeout(() => saved().then(m => m && ok(m)), 5000));
+    e.respondWith(Promise.race([net, slow]).catch(() => saved().then(m => m || Response.error())));
+    e.waitUntil(net.catch(() => {}));
   } else if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) {
     // fonts: cache first
     e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); return res; })));

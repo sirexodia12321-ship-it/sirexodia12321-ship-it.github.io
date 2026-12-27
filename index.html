@@ -3192,6 +3192,23 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { ch
 window.PLUS = { openPlus, printBoard, status, startTrial, buy, backupNow, packs: PACKS, enabled: PLUS_ON };
 })();
 </script>
-<script>if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js');navigator.serviceWorker.ready.then(()=>setTimeout(()=>navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage('keep'),4000));navigator.serviceWorker.addEventListener('controllerchange',()=>navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage('keep'))})}</script>
+<script>
+// The app updates by itself: it looks for a new version when it opens, when you come back to it and every half hour.
+// The new version comes in only when nobody is in the middle of something (no sentence on the bar, no open window, no touch for a minute) or when the app is in the background.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', async () => {
+  const sw = navigator.serviceWorker; let had = !!sw.controller, fresh = false, touch = Date.now(), last = Date.now();
+  const keep = () => sw.controller && sw.controller.postMessage('keep');
+  ['pointerdown', 'keydown', 'scroll'].forEach(n => addEventListener(n, () => { touch = Date.now(); }, { capture: true, passive: true }));
+  const busy = () => document.querySelector('#bar .chip') || document.querySelector('.show') || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '') || (window.speechSynthesis && speechSynthesis.speaking);
+  const swap = () => { if (fresh && !busy() && (document.hidden || Date.now() - touch > 60000)) { fresh = false; location.reload(); } };
+  sw.addEventListener('controllerchange', () => { keep(); if (had) { fresh = true; swap(); } had = true; });
+  setInterval(swap, 5000);
+  const reg = await sw.register('sw.js', { updateViaCache: 'none' }).catch(() => null);
+  sw.ready.then(() => setTimeout(keep, 4000));
+  const look = () => { if (reg && navigator.onLine !== false) { last = Date.now(); reg.update().catch(() => {}); } };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) swap(); else if (Date.now() - last > 60000) look(); });
+  addEventListener('online', look); setInterval(look, 30 * 60000);
+});
+</script>
 </body>
 </html>
