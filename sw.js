@@ -1,5 +1,5 @@
 // מדבר בשבילי - offline service worker
-const V = 'medaber-v1.6.0';
+const V = 'medaber-v1.6.1';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './terms.html', './privacy.html', './accessibility.html', './delete-account.html', './fb/firebase-app-compat.js', './fb/firebase-auth-compat.js', './fb/firebase-firestore-compat.js', './fb/config.js'];
 // big files (pictures and the Hebrew voice): kept apart, so a new version of the app does not download them again
 const M = 'kol-media-1';
